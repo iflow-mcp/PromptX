@@ -12,19 +12,30 @@ export default defineConfig({
   clean: true,
   target: 'es2020',
   outDir: 'dist',
+  bundle: true,
   esbuildOptions(options) {
     // 配置别名解析
     options.alias = {
       '~': './src'
     }
   },
-  // 不打包外部依赖
+  // 只排除Node.js内置模块
   external: [
-    '@promptx/core',
-    'fastmcp',
-    'zod',
-    'express',
-    '@modelcontextprotocol/sdk',
-    'crypto'
+    'crypto',
+    'fs',
+    'path',
+    'os',
+    'util',
+    'events',
+    'stream',
+    'buffer',
+    'url',
+    'querystring',
+    'http',
+    'https',
+    'net',
+    'tls',
+    'child_process',
+    'worker_threads'
   ]
 })

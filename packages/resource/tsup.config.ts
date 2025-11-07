@@ -13,7 +13,8 @@ export default defineConfig({
   outDir: 'dist',
   external: [
     'fs',
-    'path'
+    'path',
+    'electron'
   ],
   async onSuccess() {
     try {

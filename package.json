@@ -1,7 +1,13 @@
 {
-  "name": "root",
-  "private": true,
-  "description": "DPML-powered AI prompt framework - Revolutionary AI-First CLI system based on Deepractice Prompt Markup Language. Build sophisticated AI agents with structured prompts, memory systems, and execution frameworks.",
+  "name": "@iflow-mcp/promptx",
+  "version": "1.26.0",
+  "description": "AI角色创建平台和智能工具开发平台，基于MCP协议提供专业AI能力注入",
+  "type": "module",
+  "main": "./packages/mcp-server/dist/index.js",
+  "module": "./packages/mcp-server/dist/index.js",
+  "bin": {
+    "mcp-server": "./packages/mcp-server/dist/mcp-server.js"
+  },
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
@@ -14,6 +20,15 @@
     "changeset:status": "changeset status",
     "prepare": "npx lefthook install",
     "postinstall": "pnpm rebuild better-sqlite3 || true"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.11.4",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "express": "^4.21.2",
+    "js-yaml": "^4.1.0",
+    "workerpool": "^9.3.3",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.5.1",
@@ -38,21 +53,15 @@
     "npm": ">=6.0.0"
   },
   "keywords": [
-    "dpml",
-    "deepractice",
+    "mcp",
     "ai",
     "prompt",
-    "prompt-engineering",
-    "markup-language",
-    "ai-first",
-    "cli",
-    "chatgpt",
-    "claude",
-    "conversation",
     "agent",
-    "framework",
     "role-playing",
-    "memory-system",
+    "tools",
+    "claude",
+    "chatgpt",
+    "framework",
     "automation"
   ],
   "packageManager": "pnpm@10.14.0",
@@ -74,6 +83,13 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "dependencies": {
-  }
+  "files": [
+    "packages/mcp-server/dist",
+    "packages/core/dist",
+    "packages/config/dist",
+    "packages/logger/dist",
+    "packages/resource/dist",
+    "package.json",
+    "README.md"
+  ]
 }
